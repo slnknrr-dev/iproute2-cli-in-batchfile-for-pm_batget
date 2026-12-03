@@ -442,6 +442,10 @@
   @if NOT defined .ip.t (@goto :eof)
 @set ".ip.t=%.ip.t:^=^^%"
 @set ".ip.t=%.ip.t:&=^&%"
+@set ".ip.t=%.ip.t:)=^)%"
+@set ".ip.t=%.ip.t:|=^|%"
+@set ".ip.t=%.ip.t:<=^<%"
+@set ".ip.t=%.ip.t:>=^>%"
 @set ".ip.s.%~1=%.ip.t%"
 @goto :eof
   :.ip.print.inet
@@ -568,6 +572,10 @@
   @if defined .ip.rn (@call set ".ip.rdev=%%.ip.lx[%.ip.rn%]%%")
 @set ".ip.rdev=%.ip.rdev:^=^^%"
 @set ".ip.rdev=%.ip.rdev:&=^&%"
+@set ".ip.rdev=%.ip.rdev:)=^)%"
+@set ".ip.rdev=%.ip.rdev:|=^|%"
+@set ".ip.rdev=%.ip.rdev:<=^<%"
+@set ".ip.rdev=%.ip.rdev:>=^>%"
 @call :.ip.plen %.ip.rm%
 @set ".ip.rt=%.ip.rd%/%.ip.plen%"
   @if "%.ip.rt%" == "0.0.0.0/0" (@set ".ip.rt=default")
@@ -666,6 +674,10 @@
   @if defined .ip.rn (@call set ".ip.rdev=%%.ip.lx[%.ip.rn%]%%")
 @set ".ip.rdev=%.ip.rdev:^=^^%"
 @set ".ip.rdev=%.ip.rdev:&=^&%"
+@set ".ip.rdev=%.ip.rdev:)=^)%"
+@set ".ip.rdev=%.ip.rdev:|=^|%"
+@set ".ip.rdev=%.ip.rdev:<=^<%"
+@set ".ip.rdev=%.ip.rdev:>=^>%"
 @set ".ip.t=%.ip.t:-=:%"
 @for %%C in (a b c d e f) do @call set ".ip.t=%%.ip.t:%%C=%%C%%"
 @set ".ip.v=REACHABLE"
@@ -721,6 +733,7 @@
 @rem   parseCommandLineArgumentsInCallerFrame(commandLine)
 :.argp.parse
 @set ".argp.src=%~f0"&@set ".argp.name=%~n0"&@set ".argp.cli="
+  @if NOT exist "%~f0" (@for %%E in (.cmd .bat) do @if exist "%~f0%%E" @set ".argp.src=%~f0%%E")
   :.argp.parse.init
 @call "%~dp0..\..\.balib\argp\argp.cmd" :.argp.begin
   @if defined .argp.err (@goto .argp.parse.fail)

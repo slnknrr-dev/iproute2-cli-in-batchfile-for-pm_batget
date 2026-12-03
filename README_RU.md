@@ -5,7 +5,7 @@ ip для Windows: устройства, адреса, маршруты и со�
 | field | value |
 |---|---|
 | kind | cli |
-| version | 0.1.0 |
+| version | 0.1.1 |
 | category | net |
 | bin | `ip` |
 | depends | [argp][] [ifname][] |

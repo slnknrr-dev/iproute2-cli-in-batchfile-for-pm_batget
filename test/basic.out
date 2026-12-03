@@ -1,0 +1,7 @@
+ok ip -br l shows lo
+ok ip a
+ok ip -br a
+ok ip l
+ok ip r
+ok ip -4 r
+ok ip n
