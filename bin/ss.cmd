@@ -127,13 +127,13 @@
 @set "sp=                                                                "
 @if not defined .ss.H (
   set "h=Local Address:Port!sp!" & set "g=Peer Address:Port!sp!"
-  set "head=State      Recv-Q Send-Q !h:~0,%wl%! !g:~0,%wp%!"
-  if defined .ss.p set "head=!head! Process"
+  set "head=State      Recv-Q Send-Q !h:~0,%wl%! Peer Address:Port"
+  if defined .ss.p set "head=State      Recv-Q Send-Q !h:~0,%wl%! !g:~0,%wp%! Process"
   if defined .ss.both (echo(Netid !head!) else (echo(!head!)
 )
 @for /f "usebackq tokens=1-4*" %%A in ("!.ss.tmp!") do @(
   set "st=%%B!sp!" & set "a=%%C!sp!" & set "b=%%D!sp!"
-  set "row=!st:~0,10! 0      0      !a:~0,%wl%! !b:~0,%wp%! %%E"
+  if "%%E" == "" (set "row=!st:~0,10! 0      0      !a:~0,%wl%! %%D") else (set "row=!st:~0,10! 0      0      !a:~0,%wl%! !b:~0,%wp%! %%E")
   if defined .ss.both (set "nid=%%A!sp!" & echo(!nid:~0,5! !row!) else (echo(!row!)
 )
 @endlocal
