@@ -1,0 +1,10 @@
+ok ss -tln header
+ok ss -tln rows
+ok ss -l shows listening only
+ok ss -tulpn header
+ok ss -p
+ok ss -s
+ok ss -H
+ss: unrecognized option '--bogus'
+Try 'ss --help' for more information.
+rc 1

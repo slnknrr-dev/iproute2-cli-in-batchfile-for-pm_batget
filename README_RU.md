@@ -1,19 +1,21 @@
 # iproute2
 
-ip для Windows: устройства, адреса, маршруты и соседи.
+ip и ss для Windows: устройства, адреса, маршруты, соседи и сокеты.
 
 | field | value |
 |---|---|
 | kind | cli |
-| version | 0.1.1 |
+| version | 0.2.0 |
 | category | net |
-| bin | `ip` |
+| bin | `ip` `ss` |
 | depends | [argp][] [ifname][] |
 | license | MIT |
 
 `ip` с объектами iproute2: `ip link`, `ip addr` (`a`), `ip route` (`r`), `ip neigh` (`n`), с `-4`, `-6`, `-br`, `-o` и `-c`; `ip addr add`, `ip route add` и `ip link set` меняют настройки.
 
 Пакет [banix](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin) — Unix-подобного окружения для Windows на batch.
+
+`ss` показывает сокеты из `netstat -ano` в формате iproute2: `-t -u -l -a -p -4 -6 -H -n` и `-s` для сводки; `-p` называет процесс (`users:(("svchost.exe",pid=1668,fd=0))`). Recv-Q и Send-Q всегда 0: Windows их не сообщает.
 
 ## Установка
 
