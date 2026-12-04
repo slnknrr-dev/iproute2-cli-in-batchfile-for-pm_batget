@@ -88,7 +88,7 @@
 @set ".ss.tmp=%TEMP%\ss.%RANDOM%%RANDOM%.txt"
 @setlocal EnableDelayedExpansion
 @if defined .ss.p @for /f "tokens=1,2 delims=," %%A in ('@call "%SystemRoot%\System32\tasklist.exe" /fo csv /nh 2^>NUL') do @set "pn.%%~B=%%~A"
-@set "wl=17"&@set "wp=17"&@set "n=0"
+@set "wl=18"&@set "wp=17"&@set "n=0"
 @type NUL >"!.ss.tmp!"
 @for /f "tokens=1-5" %%A in ('@call "%SystemRoot%\System32\netstat.exe" -ano 2^>NUL') do @(
   set "proto=" & set "st=" & set "pid="
